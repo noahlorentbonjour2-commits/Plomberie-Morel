@@ -1,0 +1,63 @@
+---
+import { client } from "../data/client.js";
+import Icone from "../components/Icone.astro";
+import "../styles/global.css";
+const { titre, description } = Astro.props;
+const chemin = Astro.url.pathname;
+const liens = [["/", "Accueil"], ["/services/", "Services"], ["/tarifs/", "Tarifs"], ["/contact/", "Contact"]];
+---
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{titre}</title>
+  <meta name="description" content={description} />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z' fill='%230b5cad'/></svg>" />
+</head>
+<body>
+  <div class="bandeau">
+    <div class="conteneur bandeau-in">
+      <span><Icone nom="urgence" taille={16} /> {client.urgence} — {client.ville} et alentours</span>
+      <a href={`tel:${client.telLien}`}>{client.telephone}</a>
+    </div>
+  </div>
+  <header class="entete">
+    <div class="conteneur entete-in">
+      <a href="/" class="logo">
+        <span class="logo-goutte"><Icone nom="goutte" taille={22} /></span>
+        <span><strong>{client.nom}</strong><small>{client.metier} · {client.ville}</small></span>
+      </a>
+      <nav class="nav">
+        {liens.map(([href, txt]) => <a href={href} class={chemin === href ? "actif" : ""}>{txt}</a>)}
+      </nav>
+      <a class="bouton bouton-petit" href={`tel:${client.telLien}`}><Icone nom="tel" taille={18} /> Appeler</a>
+    </div>
+  </header>
+
+  <main><slot /></main>
+
+  <footer class="pied">
+    <div class="conteneur pied-grille">
+      <div>
+        <strong>{client.nom}</strong>
+        <p>{client.artisan}, {client.metier.toLowerCase()} à {client.ville}. Dépannage, installation et rénovation pour particuliers et professionnels.</p>
+      </div>
+      <div>
+        <strong>Contact</strong>
+        <p><a href={`tel:${client.telLien}`}>{client.telephone}</a><br /><a href={`mailto:${client.email}`}>{client.email}</a><br />{client.adresse}</p>
+      </div>
+      <div>
+        <strong>Horaires</strong>
+        <p>{client.horaires}<br />{client.urgence}</p>
+      </div>
+    </div>
+    <div class="conteneur pied-bas">
+      <span>© {new Date().getFullYear()} {client.nom}</span>
+      <a href="/mentions-legales/">Mentions légales</a>
+    </div>
+  </footer>
+
+  <a class="appel-mobile" href={`tel:${client.telLien}`}><Icone nom="tel" taille={20} /> Appeler {client.telephone}</a>
+</body>
+</html>

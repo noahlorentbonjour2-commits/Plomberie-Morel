@@ -1,0 +1,55 @@
+---
+import Base from "../layouts/Base.astro";
+import Icone from "../components/Icone.astro";
+import { client } from "../data/client.js";
+---
+<Base titre={`Contact — ${client.nom}, plombier à ${client.ville}`} description={`Contactez ${client.nom} pour un dépannage ou un devis gratuit à ${client.ville}.`}>
+  <section class="page-titre">
+    <div class="conteneur">
+      <h1>Contact & devis gratuit</h1>
+      <p>Pour une urgence, appelez directement. Pour un devis, remplissez le formulaire : je vous réponds sous 24h.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="conteneur contact-grille">
+      <div class="infos">
+        <div class="info"><div class="carte-icone"><Icone nom="tel" taille={22} /></div><div><strong>Téléphone</strong><a href={`tel:${client.telLien}`}>{client.telephone}</a></div></div>
+        <div class="info"><div class="carte-icone"><Icone nom="mail" taille={22} /></div><div><strong>E-mail</strong><a href={`mailto:${client.email}`}>{client.email}</a></div></div>
+        <div class="info"><div class="carte-icone"><Icone nom="horloge" taille={22} /></div><div><strong>Horaires</strong><span>{client.horaires}<br />{client.urgence}</span></div></div>
+        <div class="info"><div class="carte-icone"><Icone nom="pin" taille={22} /></div><div><strong>Adresse</strong><span>{client.adresse}</span></div></div>
+      </div>
+
+      <div class="carte">
+        <form id="formulaire">
+          <div class="deux">
+            <label>Nom<input name="nom" required autocomplete="name" /></label>
+            <label>Téléphone<input name="tel" type="tel" required autocomplete="tel" /></label>
+          </div>
+          <div class="deux">
+            <label>Commune<input name="commune" required /></label>
+            <label>Type de besoin
+              <select name="besoin">
+                <option>Fuite</option><option>Débouchage</option><option>Chauffe-eau</option>
+                <option>Salle de bain</option><option>Chauffage</option><option>Autre</option>
+              </select>
+            </label>
+          </div>
+          <label>Votre message<textarea name="message" rows="5" required placeholder="Décrivez votre problème ou votre projet…"></textarea></label>
+          <button class="bouton" type="submit">Envoyer ma demande</button>
+          <p class="petit">Le formulaire ouvre votre messagerie avec la demande pré-remplie. Vos informations servent uniquement à répondre à votre demande.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <script define:vars={{ email: client.email }}>
+    document.getElementById("formulaire").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const f = new FormData(e.target);
+      const sujet = `Demande : ${f.get("besoin")} – ${f.get("commune")}`;
+      const corps = `Nom : ${f.get("nom")}\nTéléphone : ${f.get("tel")}\nCommune : ${f.get("commune")}\nBesoin : ${f.get("besoin")}\n\n${f.get("message")}`;
+      window.location.href = `mailto:${email}?subject=${encodeURIComponent(sujet)}&body=${encodeURIComponent(corps)}`;
+    });
+  </script>
+</Base>

@@ -1,0 +1,23 @@
+---
+import Base from "../layouts/Base.astro";
+import { client } from "../data/client.js";
+---
+<Base titre={`Mentions légales — ${client.nom}`} description={`Mentions légales du site ${client.nom}.`}>
+  <section class="page-titre">
+    <div class="conteneur"><h1>Mentions légales</h1></div>
+  </section>
+  <section class="section">
+    <div class="conteneur prose">
+      <h2>Éditeur du site</h2>
+      <p>{client.nom} — {client.artisan}, entrepreneur individuel<br />{client.adresse}<br />SIRET : {client.siret}<br />Téléphone : {client.telephone} · E-mail : {client.email}<br />Directeur de la publication : {client.artisan}</p>
+      <h2>Hébergement</h2>
+      <p>Cloudflare, Inc. — 101 Townsend St, San Francisco, CA 94107, États-Unis — cloudflare.com</p>
+      <h2>Réalisation</h2>
+      <p>Site réalisé par Noah.</p>
+      <h2>Données personnelles</h2>
+      <p>Les informations transmises via le formulaire de contact servent uniquement à répondre à votre demande et ne sont jamais revendues. Conformément au RGPD, vous pouvez demander l'accès, la rectification ou la suppression de vos données en écrivant à {client.email}.</p>
+      <h2>Cookies</h2>
+      <p>Ce site n'utilise aucun cookie de suivi ni outil de mesure d'audience.</p>
+    </div>
+  </section>
+</Base>

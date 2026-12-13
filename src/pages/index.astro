@@ -1,0 +1,103 @@
+---
+import Base from "../layouts/Base.astro";
+import Icone from "../components/Icone.astro";
+import { client, services, avis } from "../data/client.js";
+---
+<Base titre={`${client.nom} — ${client.metier} à ${client.ville}`} description={`${client.artisan}, ${client.metier.toLowerCase()} à ${client.ville} : dépannage, fuites, débouchage, chauffe-eau, salle de bain. Devis gratuit, intervention rapide.`}>
+  <section class="hero">
+    <div class="conteneur hero-grille">
+      <div>
+        <span class="etiquette">{client.metier} à {client.ville} depuis {client.experience}</span>
+        <h1>Une fuite, un WC bouché, plus d'eau chaude ? <em>J'interviens vite.</em></h1>
+        <p class="chapo">Dépannage, installation et rénovation à {client.ville} et dans l'agglomération. Prix annoncés avant intervention, travail propre et garanti.</p>
+        <div class="hero-boutons">
+          <a class="bouton" href={`tel:${client.telLien}`}><Icone nom="tel" taille={20} /> {client.telephone}</a>
+          <a class="bouton bouton-contour" href="/contact/">Demander un devis gratuit</a>
+        </div>
+      </div>
+      <div class="hero-carte">
+        <h2>Pourquoi m'appeler ?</h2>
+        <ul>
+          <li><Icone nom="check" taille={20} /> Intervention rapide, 7 jours sur 7 en urgence</li>
+          <li><Icone nom="check" taille={20} /> Prix annoncé avant de commencer</li>
+          <li><Icone nom="check" taille={20} /> Devis gratuit pour les travaux</li>
+          <li><Icone nom="check" taille={20} /> Artisan local, assuré, travail garanti</li>
+          <li><Icone nom="check" taille={20} /> Chantier laissé propre</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="conteneur">
+      <div class="titre-section">
+        <h2>Mes services</h2>
+        <p>Du petit dépannage à la salle de bain complète, je m'occupe de toute votre plomberie.</p>
+      </div>
+      <div class="grille-3">
+        {services.map((s) => (
+          <div class="carte">
+            <div class="carte-icone"><Icone nom={s.icone} /></div>
+            <h3>{s.titre}</h3>
+            <p>{s.texte}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-grise">
+    <div class="conteneur chiffres">
+      <div><strong>{client.experience}</strong><span>d'expérience</span></div>
+      <div><strong>1 200+</strong><span>interventions</span></div>
+      <div><strong>4,9/5</strong><span>avis clients</span></div>
+      <div><strong>7j/7</strong><span>pour les urgences</span></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="conteneur">
+      <div class="titre-section">
+        <h2>Ils m'ont fait confiance</h2>
+        <p>Quelques retours de clients de {client.ville} et des environs.</p>
+      </div>
+      <div class="grille-3">
+        {avis.map((a) => (
+          <div class="carte">
+            <div class="etoiles">{Array.from({ length: a.note }).map(() => <Icone nom="etoile" taille={18} />)}</div>
+            <p>« {a.texte} »</p>
+            <div class="avis-auteur">{a.nom} <span>· {a.ville}</span></div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-grise">
+    <div class="conteneur zone-grille">
+      <div>
+        <h2>Zone d'intervention</h2>
+        <p>J'interviens à {client.ville} et dans un rayon d'environ 20 km. Votre commune n'est pas dans la liste ? Appelez-moi, on trouve une solution.</p>
+        <div class="communes">
+          {client.zone.map((c) => <span><Icone nom="pin" taille={14} /> {c}</span>)}
+        </div>
+      </div>
+      <div class="carte-zone">
+        <div class="centre"><Icone nom="pin" taille={18} /> {client.ville}</div>
+        <small>Rayon d'intervention ~20 km</small>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="conteneur">
+      <div class="cta">
+        <div>
+          <h2>Besoin d'un plombier maintenant ?</h2>
+          <p>Appelez directement, je réponds ou je vous rappelle dans l'heure.</p>
+        </div>
+        <a class="bouton" href={`tel:${client.telLien}`}><Icone nom="tel" taille={20} /> {client.telephone}</a>
+      </div>
+    </div>
+  </section>
+</Base>

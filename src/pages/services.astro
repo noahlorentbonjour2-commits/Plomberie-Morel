@@ -1,0 +1,61 @@
+---
+import Base from "../layouts/Base.astro";
+import Icone from "../components/Icone.astro";
+import { client, services } from "../data/client.js";
+const etapes = [
+  ["Vous appelez", "Vous m'expliquez le problème, je vous donne une première estimation au téléphone."],
+  ["Je me déplace", "Diagnostic sur place et prix annoncé avant de commencer quoi que ce soit."],
+  ["Je répare", "Intervention propre avec du matériel de qualité, chantier nettoyé."],
+  ["C'est garanti", "Facture détaillée et garantie sur la main-d'œuvre et les pièces posées."],
+];
+---
+<Base titre={`Services de plomberie à ${client.ville} — ${client.nom}`} description={`Fuites, débouchage, chauffe-eau, salle de bain, chauffage : tous les services de ${client.nom} à ${client.ville}.`}>
+  <section class="page-titre">
+    <div class="conteneur">
+      <h1>Mes services de plomberie</h1>
+      <p>Dépannage, installation et rénovation pour les particuliers et les professionnels à {client.ville} et alentours.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="conteneur grille-3">
+      {services.map((s) => (
+        <div class="carte">
+          <div class="carte-icone"><Icone nom={s.icone} /></div>
+          <h3>{s.titre}</h3>
+          <p>{s.texte}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section section-grise">
+    <div class="conteneur">
+      <div class="titre-section">
+        <h2>Comment ça se passe ?</h2>
+        <p>Simple et transparent, du premier appel à la facture.</p>
+      </div>
+      <div class="chiffres">
+        {etapes.map(([t, d], i) => (
+          <div class="carte" style="text-align:left">
+            <strong>{i + 1}</strong>
+            <h3>{t}</h3>
+            <p>{d}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="conteneur">
+      <div class="cta">
+        <div>
+          <h2>Un projet de salle de bain ?</h2>
+          <p>Je me déplace gratuitement pour établir votre devis.</p>
+        </div>
+        <a class="bouton" href="/contact/">Demander un devis</a>
+      </div>
+    </div>
+  </section>
+</Base>

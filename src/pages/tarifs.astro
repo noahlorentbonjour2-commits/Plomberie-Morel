@@ -1,0 +1,30 @@
+---
+import Base from "../layouts/Base.astro";
+import { client, tarifs } from "../data/client.js";
+---
+<Base titre={`Tarifs plombier à ${client.ville} — ${client.nom}`} description={`Tarifs indicatifs de ${client.nom} : déplacement, débouchage, fuite, chauffe-eau, chauffage.`}>
+  <section class="page-titre">
+    <div class="conteneur">
+      <h1>Tarifs</h1>
+      <p>Des prix clairs, annoncés avant toute intervention. Pas de surprise sur la facture.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="conteneur">
+      <div class="tarifs">
+        {tarifs.map((t) => (
+          <div class="carte">
+            <h2>{t.cat}</h2>
+            <table>
+              {t.lignes.map(([l, p]) => <tr><td>{l}</td><td>{p}</td></tr>)}
+            </table>
+          </div>
+        ))}
+      </div>
+      <div class="note">
+        Tarifs indicatifs TTC, main-d'œuvre comprise, hors fournitures sauf mention contraire. Le prix exact est toujours confirmé avant le début de l'intervention. Majoration de 50 % pour les urgences le dimanche, les jours fériés et après 19h.
+      </div>
+    </div>
+  </section>
+</Base>
