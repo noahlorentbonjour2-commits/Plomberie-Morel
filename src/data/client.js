@@ -5,7 +5,7 @@ export const client = {
   metier: "Plombier chauffagiste",
   ville: "Rennes",
   telephone: "06 12 34 56 78",
-  telLien: "+33612345678",
+  telLien: "+33698096581",
   email: "contact@plomberie-morel.fr",
   adresse: "12 rue des Artisans, 44000 Nantes",
   siret: "000 000 000 00000",
