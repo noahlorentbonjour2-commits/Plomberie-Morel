@@ -4,7 +4,7 @@ export const client = {
   artisan: "Julien Morel",
   metier: "Plombier chauffagiste",
   ville: "Rennes",
-  telephone: "06 12 34 56 78",
+  telephone: "06 98 09 65 81",
   telLien: "+33698096581",
   email: "contact@plomberie-morel.fr",
   adresse: "12 rue des Artisans, 44000 Nantes",
