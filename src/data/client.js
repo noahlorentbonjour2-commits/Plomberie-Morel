@@ -3,7 +3,7 @@ export const client = {
   nom: "Plomberie Morel",
   artisan: "Julien Morel",
   metier: "Plombier chauffagiste",
-  ville: "Nantes",
+  ville: "Rennes",
   telephone: "06 12 34 56 78",
   telLien: "+33612345678",
   email: "contact@plomberie-morel.fr",
