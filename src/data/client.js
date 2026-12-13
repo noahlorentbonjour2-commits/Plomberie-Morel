@@ -6,7 +6,7 @@ export const client = {
   ville: "Rennes",
   telephone: "06 98 09 65 81",
   telLien: "+33698096581",
-  email: "contact@plomberie-morel.fr",
+  email: "noahlorentbonjour2@gmail.com",
   adresse: "12 rue des Artisans, 44000 Nantes",
   siret: "000 000 000 00000",
   horaires: "Lun – Ven : 8h – 19h · Sam : 9h – 12h",
